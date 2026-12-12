@@ -1,4 +1,4 @@
-package com.manmeet.ProductCatalogService.models;
+package com.manmeet.ProductCatalogService.model;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -10,4 +10,6 @@ public class Product extends BaseModel {
     private Double price;
     private String imageUrl;
     private Category category;
+    private Double commission; //sensitive
+    private Boolean isPrimeSaleSpecific; //sensitive
 }

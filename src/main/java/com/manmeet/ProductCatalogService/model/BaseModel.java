@@ -1,6 +1,5 @@
-package com.manmeet.ProductCatalogService.models;
+package com.manmeet.ProductCatalogService.model;
 
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,7 +11,7 @@ public abstract class BaseModel {
 
     private long id;
     private Date createdAt;
-    private  Date lastUpdatedAt;
-    private  State state;
+    private Date lastUpdatedAt;
+    private State state;
     private String name;
 }

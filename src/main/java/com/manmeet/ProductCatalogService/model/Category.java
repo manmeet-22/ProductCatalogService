@@ -1,4 +1,4 @@
-package com.manmeet.ProductCatalogService.models;
+package com.manmeet.ProductCatalogService.model;
 
 import lombok.Getter;
 import lombok.Setter;
