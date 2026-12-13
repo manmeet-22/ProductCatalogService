@@ -73,8 +73,8 @@ public class ProductController {
         productDto.setImageUrl(product.getImageUrl());
         if (product.getCategory() != null) {
             CategoryDto categoryDto = new CategoryDto();
-            categoryDto.setDescription(product.getDescription());
-            categoryDto.setName(product.getName());
+            categoryDto.setDescription(product.getCategory().getDescription());
+            categoryDto.setName(product.getCategory().getName());
             categoryDto.setId(product.getCategory().getId());
             productDto.setCategory(categoryDto);
         }

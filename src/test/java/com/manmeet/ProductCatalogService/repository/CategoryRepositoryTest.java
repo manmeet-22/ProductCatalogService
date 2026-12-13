@@ -16,7 +16,7 @@ class CategoryRepositoryTest {
     @Test
     @Transactional
     public void testFetchTypes() {
-        Category category = categoryRepository.findById(1L).get();
+        Category category = categoryRepository.findById(5L).get();
         System.out.println(category.getName());
 //        for (Product product : category.getProducts()) {
 //            System.out.println(product.getName());
