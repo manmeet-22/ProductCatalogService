@@ -2,20 +2,11 @@ package com.manmeet.ProductCatalogService.service;
 
 import com.manmeet.ProductCatalogService.client.FakeStoreApiClient;
 import com.manmeet.ProductCatalogService.dto.FakeStoreProductDto;
-import com.manmeet.ProductCatalogService.dto.ProductDto;
 import com.manmeet.ProductCatalogService.model.Category;
 import com.manmeet.ProductCatalogService.model.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.client.RestTemplateBuilder;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpStatusCode;
-import org.springframework.http.ResponseEntity;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RequestCallback;
-import org.springframework.web.client.ResponseExtractor;
-import org.springframework.web.client.RestClientException;
-import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 
@@ -29,7 +20,7 @@ public class ProductService implements IProductService {
     private FakeStoreApiClient fakeStoreApiClient;
 
     @Override
-    public Product getProductDetailsById(long id) {
+    public Product getProductDetailsById(Long id) {
         FakeStoreProductDto fakeStoreProductDto = fakeStoreApiClient.getProductById(id);
         if (fakeStoreProductDto != null) {
             return from(fakeStoreProductDto);
@@ -46,9 +37,19 @@ public class ProductService implements IProductService {
         return null;
     }
 
+    @Override
+    public Product addProduct(Product product) {
+        return null;
+    }
 
     @Override
-    public Product replaceProduct(long id, Product inputProduct) {
+    public void deleteProductById(Long id) {
+
+    }
+
+
+    @Override
+    public Product replaceProduct(Long id, Product inputProduct) {
         FakeStoreProductDto fakeStoreProductDtoInputProduct = from(inputProduct);
         FakeStoreProductDto fakeStoreProductDtoUpdatedProduct = fakeStoreApiClient.replaceProduct(id, fakeStoreProductDtoInputProduct);
         if (fakeStoreProductDtoUpdatedProduct != null) {

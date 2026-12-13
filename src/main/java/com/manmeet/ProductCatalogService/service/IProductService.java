@@ -6,10 +6,13 @@ import java.util.List;
 
 public interface IProductService {
 
-    Product getProductDetailsById(long id);
+    Product getProductDetailsById(Long id);
 
-    Product replaceProduct(long id, Product inputProduct);
+    Product replaceProduct(Long id, Product inputProduct);
 
     List<Product> getAllProducts();
 
+    Product addProduct(Product product);
+
+    void deleteProductById(Long id);
 }

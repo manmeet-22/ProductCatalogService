@@ -7,7 +7,6 @@ import com.manmeet.ProductCatalogService.model.Product;
 import com.manmeet.ProductCatalogService.service.IProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +18,7 @@ import java.util.List;
 public class ProductController {
 
     @Autowired
+//    @Qualifier("storageProductService")
     private IProductService productService;
 
     @GetMapping("/")
@@ -48,6 +48,20 @@ public class ProductController {
         Product updatedProduct = productService.replaceProduct(productid, inputProduct);
         if (updatedProduct == null) throw new RuntimeException("Product not found");
         return new ResponseEntity<>(from(updatedProduct), HttpStatus.OK);
+    }
+
+    @PostMapping("/")
+    public ResponseEntity<ProductDto> addProduct(@RequestBody ProductDto productDto) {
+        Product inputProduct = from(productDto);
+        Product addedProduct = productService.addProduct(inputProduct);
+        if (addedProduct == null) throw new IllegalStateException("Failed to save the product");
+        return new ResponseEntity<>(from(addedProduct), HttpStatus.CREATED);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable("id") Long productid) {
+        productService.deleteProductById(productid);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
     private ProductDto from(Product product) {

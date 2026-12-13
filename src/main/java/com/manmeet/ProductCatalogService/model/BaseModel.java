@@ -17,4 +17,10 @@ public abstract class BaseModel {
     private Date lastUpdatedAt;
     private State state;
     private String name;
+
+    public BaseModel() {
+        this.createdAt = new Date();
+        this.lastUpdatedAt = new Date();
+        this.state = State.ACTIVE;
+    }
 }
