@@ -34,4 +34,11 @@ class CategoryRepositoryTest {
         }
     }
 
+    @Test
+    @Transactional
+    public void testQuery() {
+        String categoryName = categoryRepository.getCategoryNameById(5L);
+        System.out.println(categoryName);
+    }
+
 }
